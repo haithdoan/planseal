@@ -13,32 +13,12 @@ and OpenTofu plans. Keep the project small, local-first, and deterministic.
   `pytest --cov=planseal --cov-report=term-missing` before committing.
 - Add or update tests before changing security-sensitive behavior.
 
-## Natural-language auto-work triggers
+## Autonomous work requests
 
-When the owner says `auto-work: <goal>`, `hd-work: <goal>`, `background
-work: <goal>`, `overnight work: <goal>`, or otherwise asks for autonomous
-local work on this repo, route it through the separate `hd-work-os`
-project's `hd-work` CLI rather than improvising an ad hoc flow:
-
-```bash
-HD_WORK_OS_PROJECT="${HD_WORK_OS_PROJECT:-../hd-work-os}"
-uv run --project "$HD_WORK_OS_PROJECT" hd-work \
-  --db "$HD_WORK_OS_PROJECT/.hd-work-os/state.db" \
-  ask "<goal>" --repo planseal --path <scope>
-uv run --project "$HD_WORK_OS_PROJECT" hd-work \
-  --db "$HD_WORK_OS_PROJECT/.hd-work-os/state.db" work
-```
-
-`../hd-work-os` is the default sibling checkout path; set `HD_WORK_OS_PROJECT`
-only if this repo's checkout does not sit next to `hd-work-os/`.
-
-Use `hd-work resume <work_item_id>` to continue an item a provider adapter
-paused (`PAUSED`) for owner review, `hd-work status` / `hd-work inbox` to
-report progress. Any R2/R3/R4, destructive, or external-write action still
-stops for owner approval per the safety boundaries below — `hd-work work`
-never bypasses them, never invokes a real Terraform/OpenTofu apply, and
-never runs `git push` on its own. Never say "Level 3" to the owner; it is
-internal terminology. Full contract: `hd-work-os/docs/usage/hd-work.md`.
+Requests such as `auto-work: <goal>`, `background work: <goal>`, or
+`overnight work: <goal>` get no special runner in this repository. Do the work
+in the current session under the rules in this file, or draft the task for the
+owner to hand off. The `hd-work` CLI is retired; never run it or its loops.
 
 ## Safety boundaries
 
